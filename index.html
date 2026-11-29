@@ -181,7 +181,7 @@ const CONFIG={
  abre:"19:00", fecha:"23:59",
  diaFechado:2,                // 0=dom 1=seg 2=ter 3=qua 4=qui 5=sex 6=sáb (null = abre todos os dias)
  diasTexto:"Quarta a segunda",
- pedidoSempreAtivo:false,      // true = aceita pedidos fora do horário
+ pedidoSempreAtivo:true,      // true = aceita pedidos fora do horário
  taxaEntrega:null,             // número (ex.: 5) ou null = "a combinar"
  tempoEntrega:null,            // texto (ex.: "30 a 45 min") ou null = esconde
  pix:"53991111088",
@@ -197,7 +197,7 @@ const CATS=[
 /* ============ TAMANHOS, PREÇO DO M E BANDEIRAS ============ */
 // G = preço do item (campo preco). M = preço PROVISÓRIO (G x FATOR_M, arredondado p/ R$0,50).
 // Para fixar o valor exato de um sabor, adicione precoM:XX no item em ITEMS.
-const TAMANHOS=[{id:"G",dim:"23 x 15 cm"},{id:"M",dim:"19 x 15 cm"}];
+const TAMANHOS=[{id:"G",dim:"23 x 15 cm"},{id:"M",dim:"19 x 11 cm"}];
 const FATOR_M=0.8;
 const BANDEIRAS=["Visa","Mastercard","Elo","American Express","Hipercard"];
 const precoTam=(i,t)=>t==="G"?i.preco:(i.precoM!=null?i.precoM:Math.round(i.preco*FATOR_M*2)/2);
